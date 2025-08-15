@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stellar Web Solutions</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    body { font-family: Arial, sans-serif; margin: 0; background: var(--bg-color); color: var(--text-color); transition: 0.3s; }
+    :root { --bg-color: #f4f4f4; --text-color: #000; --header-bg: linear-gradient(90deg, #4b6cb7, #182848); }
+    body.dark { --bg-color: #121212; --text-color: #f4f4f4; --header-bg: linear-gradient(90deg, #000, #333); }
+    header { background: var(--header-bg); color: white; padding: 10px; text-align: center; position: sticky; top: 0; z-index: 100; }
+    nav a { color: white; margin: 0 10px; text-decoration: none; cursor: pointer; font-weight: bold; }
+    nav a:hover, nav a.active { color: yellow; }
+    .theme-toggle { position: absolute; right: 20px; top: 15px; background: white; color: black; border: none; border-radius: 50%; padding: 5px 8px; cursor: pointer; }
+    section { display: none; padding: 20px; animation: fadeIn 0.5s ease-in-out; }
+    section.active { display: block; }
+    .hero { background: url('https://picsum.photos/1200/400') no-repeat center/cover; color: white; padding: 80px 20px; text-align: center; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+    footer { background: var(--header-bg); color: white; text-align: center; padding: 10px; margin-top: 20px; }
+    form input, form textarea { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; background: var(--bg-color); color: var(--text-color); }
+    form input[type="submit"] { background: #4b6cb7; color: white; border: none; cursor: pointer; transition: 0.3s; }
+    form input[type="submit"]:hover { background: yellow; color: black; }
+    ul { list-style-type: none; padding-left: 0; }
+    ul li { padding: 8px 0; border-bottom: 1px solid #ccc; }
+    ul li i { color: #4b6cb7; margin-right: 8px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Stellar Web Solutions</h1>
+    <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+    <nav>
+        <a onclick="showPage('home')" class="active">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('services')">Services</a>
+        <a onclick="showPage('portfolio')">Portfolio</a>
+        <a onclick="showPage('blog')">Blog</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- Home -->
+<section id="home" class="active">
+    <div class="hero">
+        <h2><i class="fas fa-laptop-code"></i> We Build Modern Websites</h2>
+        <p>Professional web development services for businesses worldwide.</p>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2><i class="fas fa-users"></i> About Our Company</h2>
+    <p>We are a team of passionate developers and designers building modern, responsive websites for clients across the globe.</p>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <h2><i class="fas fa-cogs"></i> Our Services</h2>
+    <ul>
+        <li><i class="fas fa-paint-brush"></i> Website Design</li>
+        <li><i class="fas fa-code"></i> Web Application Development</li>
+        <li><i class="fas fa-shopping-cart"></i> E-commerce Solutions</li>
+        <li><i class="fas fa-search"></i> SEO Optimization</li>
+    </ul>
+</section>
+
+<!-- Portfolio -->
+<section id="portfolio">
+    <h2><i class="fas fa-briefcase"></i> Our Portfolio</h2>
+    <ul>
+        <li><i class="fas fa-building"></i> Corporate Website - ABC Corp</li>
+        <li><i class="fas fa-store"></i> E-commerce Store - ShopEasy</li>
+        <li><i class="fas fa-id-card"></i> Portfolio Site - John Doe</li>
+    </ul>
+</section>
+
+<!-- Blog -->
+<section id="blog">
+    <h2><i class="fas fa-blog"></i> Latest Blog Posts</h2>
+    <ul>
+        <li><i class="fas fa-check"></i> How to Build a Modern Website</li>
+        <li><i class="fas fa-check"></i> Top 10 Web Design Trends in 2025</li>
+        <li><i class="fas fa-check"></i> Why SEO is Important for Businesses</li>
+    </ul>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+    <form>
+        <label>Name:</label><br>
+        <input type="text" name="name" placeholder="Enter your name"><br><br>
+        <label>Email:</label><br>
+        <input type="email" name="email" placeholder="Enter your email"><br><br>
+        <label>Message:</label><br>
+        <textarea name="message" placeholder="Write your message"></textarea><br><br>
+        <input type="submit" value="Send Message">
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2025 Stellar Web Solutions</p>
+</footer>
+
+<script>
+function showPage(pageId) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+function toggleTheme() {
+    document.body.classList.toggle('dark');
+    const icon = document.querySelector('.theme-toggle i');
+    if (document.body.classList.contains('dark')) {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+    } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+    }
+}
+</script>
+
+</body>
+</html>
